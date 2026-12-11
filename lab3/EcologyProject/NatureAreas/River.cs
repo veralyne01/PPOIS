@@ -8,7 +8,7 @@ public class River : NaturalArea
     {
         "Beaver", "Otter", "Muskrat", "Water vole", "Kingfisher", "Grey Heron",
         "Mallard Duck", "Pike", "Perch", "Chub", "Ide", "Asp", "Trout", "Catfish",
-        "Walleye", "Lake frog", "Grass frog", "Newt", "Common snake",
+        "Walleye", "Lake frog", "Frog", "Newt", "Common snake",
         "Marsh turtle", "Crayfish", "Toothless", "Pearl barley", "Coil",
         "Mayfly", "Brook", "Dragonfly", "Water Strider", "Reed", "Reed", "Cattail",
         "Spirogyra", "AquaticPlant"

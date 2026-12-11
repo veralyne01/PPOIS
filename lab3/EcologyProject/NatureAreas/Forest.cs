@@ -9,7 +9,7 @@ public class Forest : NaturalArea
         "Bear", "Wolf", "Fox", "Lynx", "Grass", "Shrub",
         "Hog", "Squirrel", "Hedgehog", "Moose", "Deer", "Badger", "Hare",
         "Woodpecker", "Owl", "Cuckoo", "Titmouse", "Capercaillie", "Ant", "Stag beetle",
-        "Common viper", "Viviparous lizard", "Grass frog", "Gray Toad",
+        "Common viper", "Viviparous lizard", "Frog", "Gray Toad",
         "Cross spider", "Birch", "Oak", "Pine", "Spruce", "Maple", "Aspen",
         "Lily", "Fern", "Blueberry", "Lingonberry", "White mushroom", "Birch ",
         "Chanterelle", "Fly Agaric", "Cladonia", "Parmelia"
