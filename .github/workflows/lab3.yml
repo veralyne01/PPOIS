@@ -201,8 +201,30 @@ jobs:
               -o -name 'coverage.cobertura.*.xml' \) \
               -print -quit)
 
+            # Fallback: some coverage collectors ignore --results-directory
+            # and write the report next to the project. Only accept files
+            # created during THIS run, so stale committed ones are ignored.
+            if [ -z "$file" ]; then
+              file=$(find "$project_dir" -type f \
+                \( -name 'coverage.cobertura.xml' \
+                -o -name 'coverage.cobertura.*.xml' \) \
+                -not -path '*/obj/*' \
+                -newer "$marker" \
+                -print -quit)
+
+              if [ -n "$file" ]; then
+                echo "Coverage file found outside results dir: $file"
+                cp "$file" "$outdir/coverage.cobertura.xml"
+                file="$outdir/coverage.cobertura.xml"
+              fi
+            fi
+
             if [ -z "$file" ]; then
               echo "::error::No coverage file found for $project"
+              echo "Files in project dir:"
+              ls -la "$project_dir"
+              echo "Files in $outdir:"
+              find "$outdir" -type f
               failed=1
               continue
             fi

@@ -4,3 +4,7 @@ obj/
 _site/
 api/
 .vs/
+TestResults/
+CoverageReport/
+coverage.cobertura.xml
+coverage.cobertura.*.xml
