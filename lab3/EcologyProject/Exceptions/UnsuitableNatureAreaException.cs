@@ -7,7 +7,7 @@ namespace EcologyProject
     public class UnsuitableNatureAreaException : Exception
     {
         public UnsuitableNatureAreaException()
-            :base("The area is unsuitable for the organism")
+            : base("The area is unsuitable for the organism")
         {
 
         }

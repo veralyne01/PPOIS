@@ -257,7 +257,7 @@ public class MenuUITests
         Assert.Contains("2 day(s) passed", valid);
     }
 
-    
+
     [Fact]
     public void OrganizeHunt_ReportsMissingSpeciesAndInvalidRequest()
     {
