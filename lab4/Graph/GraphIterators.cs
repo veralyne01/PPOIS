@@ -88,4 +88,116 @@ namespace GeneralizedProgramming
                 action(iterator.Current);
         }
     }
+
+    public sealed class ReverseGraphIterator<TItem> : GraphIteratorBase<TItem>
+    {
+        private readonly List<TItem> _items;
+        private int _reverseIndex;
+
+        internal ReverseGraphIterator(IGraphOwner owner, List<TItem> items)
+            : base(owner, items)
+        {
+            _items = items;
+            _reverseIndex = items.Count;
+        }
+
+        public new TItem Current
+        {
+            get
+            {
+                if (!IsValid)
+                    throw new InvalidIteratorException("Iterator is not valid anymore");
+
+                if (_reverseIndex < 0 || _reverseIndex >= _items.Count)
+                    throw new InvalidIteratorException("Iterator failed.");
+
+                return _items[_reverseIndex];
+            }
+        }
+
+        public new bool MoveNext()
+        {
+            if (!IsValid)
+                throw new InvalidIteratorException("Iterator is not valid anymore");
+
+            _reverseIndex--;
+
+            return _reverseIndex >= 0;
+        }
+
+        public new bool MovePrev()
+        {
+            if (!IsValid)
+                throw new InvalidIteratorException("Iterator is not valid anymore");
+
+            if (_reverseIndex < _items.Count)
+                _reverseIndex++;
+
+            return _reverseIndex < _items.Count;
+        }
+
+        public new void Reset()
+        {
+            if (!IsValid)
+                throw new InvalidIteratorException("Iterator is not valid anymore");
+
+            _reverseIndex = _items.Count;
+        }
+    }
+
+    public sealed class ConstReverseGraphIterator<TItem> : GraphIteratorBase<TItem>
+    {
+        private readonly List<TItem> _items;
+        private int _reverseIndex;
+
+        internal ConstReverseGraphIterator(IGraphOwner owner, List<TItem> items)
+            : base(owner, items)
+        {
+            _items = items;
+            _reverseIndex = items.Count;
+        }
+
+        public new TItem Current
+        {
+            get
+            {
+                if (!IsValid)
+                    throw new InvalidIteratorException("Iterator is not valid anymore");
+
+                if (_reverseIndex < 0 || _reverseIndex >= _items.Count)
+                    throw new InvalidIteratorException("Iterator failed.");
+
+                return _items[_reverseIndex];
+            }
+        }
+
+        public new bool MoveNext()
+        {
+            if (!IsValid)
+                throw new InvalidIteratorException("Iterator is not valid anymore");
+
+            _reverseIndex--;
+
+            return _reverseIndex >= 0;
+        }
+
+        public new bool MovePrev()
+        {
+            if (!IsValid)
+                throw new InvalidIteratorException("Iterator is not valid anymore");
+
+            if (_reverseIndex < _items.Count)
+                _reverseIndex++;
+
+            return _reverseIndex < _items.Count;
+        }
+
+        public new void Reset()
+        {
+            if (!IsValid)
+                throw new InvalidIteratorException("Iterator is not valid anymore");
+
+            _reverseIndex = _items.Count;
+        }
+    }
 }

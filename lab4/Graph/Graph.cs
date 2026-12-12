@@ -126,9 +126,6 @@
             return set.Count;
         }
 
-        // ---------- Добавление ----------
-
-        /// <summary>Добавляет вершину и возвращает её id.</summary>
         public int AddVertex(T value)
         {
             int id = _nextId++;
@@ -149,8 +146,6 @@
             _edgeCount++;
             _version++;
         }
-
-        // ---------- Удаление ----------
 
         public void RemoveEdge(int from, int to)
         {
@@ -185,7 +180,6 @@
             _version++;
         }
 
-        /// <summary>Удаление вершины по итератору. После удаления итератор недействителен.</summary>
         public void RemoveVertex(GraphIterator<Vertex<T>> iterator)
         {
             CheckIterator(iterator);
@@ -208,8 +202,6 @@
             // Current сам бросит исключение, если итератор недействителен или не указывает на элемент
             _ = iterator.Current;
         }
-
-        // ---------- Снимки для итераторов ----------
 
         private List<(int From, int To)> CollectIncidentEdges(int v)
         {
