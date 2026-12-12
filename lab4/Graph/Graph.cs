@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace GeneralizedProgramming
+﻿namespace GeneralizedProgramming
 {
     public sealed class Graph<T> : IGraphOwner, IEquatable<Graph<T>>, IComparable<Graph<T>>
         where T : IComparable<T>
@@ -130,9 +126,6 @@ namespace GeneralizedProgramming
             return set.Count;
         }
 
-        // ---------- Добавление ----------
-
-        /// <summary>Добавляет вершину и возвращает её id.</summary>
         public int AddVertex(T value)
         {
             int id = _nextId++;
@@ -153,8 +146,6 @@ namespace GeneralizedProgramming
             _edgeCount++;
             _version++;
         }
-
-        // ---------- Удаление ----------
 
         public void RemoveEdge(int from, int to)
         {
@@ -189,7 +180,6 @@ namespace GeneralizedProgramming
             _version++;
         }
 
-        /// <summary>Удаление вершины по итератору. После удаления итератор недействителен.</summary>
         public void RemoveVertex(GraphIterator<Vertex<T>> iterator)
         {
             CheckIterator(iterator);
@@ -212,8 +202,6 @@ namespace GeneralizedProgramming
             // Current сам бросит исключение, если итератор недействителен или не указывает на элемент
             _ = iterator.Current;
         }
-
-        // ---------- Снимки для итераторов ----------
 
         private List<(int From, int To)> CollectIncidentEdges(int v)
         {

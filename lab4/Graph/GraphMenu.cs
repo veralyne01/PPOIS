@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace GeneralizedProgramming
+﻿namespace GeneralizedProgramming
 {
-    /// <summary>Консольное меню для демонстрации контейнера Graph&lt;string&gt;.</summary>
     public sealed class GraphMenu
     {
         private readonly Graph<string> _graph = new Graph<string>();
@@ -240,8 +236,6 @@ namespace GeneralizedProgramming
             int n = 0;
             GraphAlgorithms.ForEach(iterator, item => Console.WriteLine($"  {++n}. {item}"));
         }
-
-        // ---------- Копирование и сравнение ----------
 
         private void CopyAndCompare()
         {
